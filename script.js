@@ -31,6 +31,17 @@ const musicToggleBtn = document.getElementById('musicToggle');
 const customTimerBtn = document.getElementById('customTimerBtn');
 const alarmSound = document.getElementById('alarmSound');
 const bgm = document.getElementById('bgm');
+const clickSound = new Audio('click.mp3');
+
+// Global Click Sound
+document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, .nav-btn, .pixel-btn, .theme-card, .task-card, select, .intro-btn, .model-btn, .unit-btn, .num-btn, .preset-btn');
+    if (target) {
+        const sound = clickSound.cloneNode();
+        sound.volume = 0.5;
+        sound.play().catch(() => { });
+    }
+});
 
 // Custom Timer Modal Elements
 const customTimerModal = document.getElementById('customTimerModal');
@@ -80,6 +91,27 @@ tabPomodoro.addEventListener('click', () => switchTab('pomodoro'));
 tabSettings.addEventListener('click', () => switchTab('settings'));
 
 // --- Intro Page Logic ---
+const modelSelectionPage = document.getElementById('model-selection-page');
+const modelBtns = document.querySelectorAll('.model-btn');
+
+// Handle Model Selection
+modelBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const model = btn.dataset.model;
+
+        // Apply scaling based on model
+        if (model === 'iphone-15' || model === 'iphone-16') {
+            document.body.classList.add('scale-compact');
+        } else {
+            document.body.classList.remove('scale-compact');
+        }
+
+        // Show Intro Page
+        modelSelectionPage.classList.add('hidden');
+        introPage.classList.remove('hidden');
+    });
+});
+
 introBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         const target = btn.dataset.target;
